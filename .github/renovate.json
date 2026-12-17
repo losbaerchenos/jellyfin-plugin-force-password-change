@@ -1,0 +1,62 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices"
+  ],
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "timezone": "Europe/Berlin",
+  "automerge": false,
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "addLabels": [
+        "major-update"
+      ]
+    },
+    {
+      "matchManagers": [
+        "nuget"
+      ],
+      "groupName": "NuGet dependencies",
+      "addLabels": [
+        "dotnet",
+        "nuget"
+      ]
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "addLabels": [
+        "ci-cd",
+        "github-actions"
+      ]
+    },
+    {
+      "matchManagers": [
+        "nuget",
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "addLabels": [
+        "major-update"
+      ]
+    }
+  ],
+  "description": "Standalone Renovate configuration for public repository losbaerchenos/jellyfin-plugin-force-password-change"
+}
